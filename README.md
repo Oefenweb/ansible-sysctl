@@ -15,6 +15,7 @@ Manage `sysctl` settings.
 * `sysctl_settings.{n}.name`: [required]: Name of the setting
 * `sysctl_settings.{n}.value`: [required]: Value of the setting
 * `sysctl_settings.{n}.state`: [default: `present`]: Whether to ensure the setting is present or absent
+* `sysctl_file`: [default: `''`, i.e. `/etc/sysctl.conf`]: File to write the settings to (e.g. `/etc/sysctl.d/99-ansible.conf`, needed on systems that no longer read `/etc/sysctl.conf` at boot, such as Debian 13)
 
 ## Dependencies
 

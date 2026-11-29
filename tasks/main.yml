@@ -17,6 +17,7 @@
     value: "{{ item.value }}"
     reload: true
     state: "{{ item.state | default('present') }}"
+    sysctl_file: "{{ sysctl_file | default(omit, true) }}"
   with_items: "{{ sysctl_settings }}"
   tags:
     - configuration
