@@ -3,3 +3,5 @@
 sysctl_settings:
   - name: net.ipv4.tcp_fin_timeout
     value: 10
+
+sysctl_file: /etc/sysctl.d/99-ansible.conf

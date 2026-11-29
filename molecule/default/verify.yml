@@ -2,4 +2,19 @@
 - name: Verify
   hosts: all
   become: true
-  tasks: []
+  tasks:
+    - name: read sysctl file
+      ansible.builtin.slurp:
+        src: /etc/sysctl.d/99-ansible.conf
+      register: _sysctl_file
+
+    - name: read setting
+      ansible.builtin.command: sysctl -n net.ipv4.tcp_fin_timeout
+      register: _sysctl_value
+      changed_when: false
+
+    - name: assert setting is persisted in sysctl_file and applied
+      ansible.builtin.assert:
+        that:
+          - "'net.ipv4.tcp_fin_timeout=10' in (_sysctl_file.content | b64decode)"
+          - _sysctl_value.stdout == '10'
